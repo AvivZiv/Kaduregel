@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קט-רגל יוני 2026 · מי בא?</title>
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --border: #E8E6DE;
+    --border-strong: #D3D1C7;
+    --text: #1C1C1A;
+    --text-secondary: #5F5E5A;
+    --text-tertiary: #A0A29A;
+    --green-fill: #C0DD97;
+    --green-text: #27500A;
+    --green-soft: #EAF3DE;
+    --blue-fill: #B5D4F4;
+    --blue-text: #0C447C;
+    --blue-soft: #E6F1FB;
+    --weekend-bg: #F6FAF0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .header .subtitle {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+  .user-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .user-bar .who {
+    color: var(--text-secondary);
+  }
+  .user-bar .who strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .user-bar button {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .user-bar button:hover { background: var(--bg); }
+  .status-banner {
+    background: #FFF7E5;
+    border: 1px solid #F0D88A;
+    color: #6E5410;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .legend-swatch.green { background: var(--green-fill); }
+  .legend-swatch.blue { background: var(--blue-fill); }
+
+  .date-group {
+    margin-bottom: 22px;
+  }
+  .date-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding-right: 2px;
+  }
+  .date-header .date-num {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .date-header .date-day {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .date-header .date-day.weekend {
+    color: var(--green-text);
+    font-weight: 500;
+  }
+
+  .slot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .slot:hover { border-color: var(--border-strong); }
+  .slot.weekend { background: var(--weekend-bg); }
+  .slot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .slot-info { min-width: 0; flex: 1; }
+  .slot-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: 1px;
+  }
+  .slot-pill.green { background: var(--green-fill); color: var(--green-text); }
+  .slot-pill.blue { background: var(--blue-fill); color: var(--blue-text); }
+  .slot-field {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .slot-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+  }
+  .slot-count strong { font-weight: 600; color: var(--text); }
+
+  .add-btn {
+    border: none;
+    background: var(--text);
+    color: #fff;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s, background 0.15s;
+    font-family: inherit;
+    line-height: 1;
+  }
+  .add-btn:hover { background: #000; transform: scale(1.04); }
+  .add-btn:active { transform: scale(0.95); }
+  .add-btn.joined {
+    background: var(--green-fill);
+    color: var(--green-text);
+  }
+  .add-btn.joined:hover { background: #A8D072; }
+
+  .attendees {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .attendees:empty { display: none; }
+  .attendee {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .attendee.me {
+    background: var(--green-soft);
+    border-color: var(--green-fill);
+    color: var(--green-text);
+    font-weight: 500;
+  }
+
+  .footer-note {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+  }
+  .footer-note a { color: var(--text-secondary); text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 22px 22px 18px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .modal p { margin: 0 0 16px; font-size: 13px; color: var(--text-secondary); }
+  .modal input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg);
+  }
+  .modal input:focus {
+    outline: none;
+    border-color: #2C2C2A;
+    background: var(--surface);
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .modal-actions button {
+    border: none;
+    background: var(--text);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .modal-actions button.secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+  }
+  .modal-actions button:hover:not(.secondary) { background: #000; }
+
+  @media (max-width: 480px) {
+    .container { padding: 16px 12px 30px; }
+    .header h1 { font-size: 20px; }
+    .slot { padding: 12px 14px; }
+    .slot-field { font-size: 14px; }
+    .legend { font-size: 12px; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>קט-רגל יוני 2026 · מי בא?</h1>
+    <p class="subtitle">מרכז הספורט הלאומי הדר יוסף ורוקח-שטרית</p>
+  </div>
+
+  <div id="status-banner" class="status-banner" style="display:none;"></div>
+
+  <div class="user-bar">
+    <span class="who">משתתף כ-<strong id="my-name">—</strong></span>
+    <button id="change-name">שנה שם</button>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-swatch green"></span>חלון מוקדם (19:30 / 20:00)</span>
+    <span class="legend-item"><span class="legend-swatch blue"></span>חלון מאוחר (21:30)</span>
+  </div>
+
+  <div id="slots-container"></div>
+
+  <p class="footer-note">
+    החלונות נשלפו מ-<a href="https://www.migrashim.org.il" target="_blank">migrashim.org.il</a> ב-17/5/2026.<br>
+    זמינות בפועל יכולה להשתנות — לאישור סופי הזמינו דרך האתר.
+  </p>
+</div>
+
+<div class="modal-backdrop" id="name-modal">
+  <div class="modal">
+    <h2>השם שלך?</h2>
+    <p>מופיע ליד החלונות שאתה נרשם אליהם, כדי שכולם ידעו מי בא.</p>
+    <input type="text" id="name-input" placeholder="לדוגמה: דני" maxlength="30">
+    <div class="modal-actions">
+      <button id="name-cancel" class="secondary">ביטול</button>
+      <button id="name-save">שמירה</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// ─── Firebase config (replace after creating project) ─────────────────
+const firebaseConfig = {
+  // REPLACE_ME — paste the firebaseConfig object from Firebase console here
+  apiKey: "REPLACE_ME",
+  authDomain: "REPLACE_ME.firebaseapp.com",
+  databaseURL: "https://REPLACE_ME-default-rtdb.firebaseio.com",
+  projectId: "REPLACE_ME",
+};
+// ──────────────────────────────────────────────────────────────────────
+
+const USE_FIREBASE = firebaseConfig.apiKey !== "REPLACE_ME";
+
+let db = null;
+let dbRef = null;
+let dbOnValue = null;
+let dbUpdate = null;
+
+if (USE_FIREBASE) {
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js");
+    const { getDatabase, ref, onValue, update, remove } = await import("https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js");
+    const app = initializeApp(firebaseConfig);
+    db = getDatabase(app);
+    dbRef = ref;
+    dbOnValue = onValue;
+    dbUpdate = update;
+    window._dbRemove = remove;
+  } catch (e) {
+    console.error("Firebase init failed:", e);
+    showStatus("נכשלה התחברות ל-Firebase – האתר עובד במצב מקומי בלבד (השינויים שלך לא יראו לאחרים).");
+  }
+} else {
+  showStatus("האתר במצב הדגמה (localStorage). אחרי הגדרת Firebase, החלף את הקונפיג בקובץ והעלה מחדש.");
+}
+
+// ─── Identity (random stable userId, name in localStorage) ────────────
+function uuid() {
+  return 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+let userId = localStorage.getItem("kr_userId");
+if (!userId) {
+  userId = uuid();
+  localStorage.setItem("kr_userId", userId);
+}
+let userName = localStorage.getItem("kr_userName") || "";
+
+// ─── Slot data ────────────────────────────────────────────────────────
+const fieldNames = {
+  hadari: "קט-רגל הדר יוסף",
+  rokach_sw: "רוקח דרום-מערבי",
+  rokach_ne: "רוקח צפון-מזרחי",
+};
+
+// Format: [date (YYYY-MM-DD), day_he, weekday_num, field_key, time_str, slot_type]
+// slot_type: 'early' (green) or 'late' (blue)
+const slots = [
+  // June 1 Mon
+  { id: "2026-06-01_rokach_ne_late",  date: "2026-06-01", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 3 Wed
+  { id: "2026-06-03_rokach_sw_late",  date: "2026-06-03", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-03_rokach_ne_late",  date: "2026-06-03", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 4 Thu
+  { id: "2026-06-04_rokach_sw_early", date: "2026-06-04", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-04_rokach_sw_late",  date: "2026-06-04", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-04_rokach_ne_late",  date: "2026-06-04", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 5 Fri
+  { id: "2026-06-05_hadari_early",    date: "2026-06-05", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-05_rokach_sw_early", date: "2026-06-05", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-05_rokach_sw_late",  date: "2026-06-05", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-05_rokach_ne_early", date: "2026-06-05", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-05_rokach_ne_late",  date: "2026-06-05", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 6 Sat
+  { id: "2026-06-06_hadari_early",    date: "2026-06-06", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-06_rokach_sw_early", date: "2026-06-06", day: "שבת", field: "rokach_sw", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-06_rokach_sw_late",  date: "2026-06-06", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-06_rokach_ne_early", date: "2026-06-06", day: "שבת", field: "rokach_ne", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-06_rokach_ne_late",  date: "2026-06-06", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  // June 8 Mon
+  { id: "2026-06-08_rokach_ne_late",  date: "2026-06-08", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 9 Tue
+  { id: "2026-06-09_rokach_sw_late",  date: "2026-06-09", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  // June 10 Wed
+  { id: "2026-06-10_rokach_sw_late",  date: "2026-06-10", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-10_rokach_ne_late",  date: "2026-06-10", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 11 Thu
+  { id: "2026-06-11_rokach_sw_early", date: "2026-06-11", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-11_rokach_sw_late",  date: "2026-06-11", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-11_rokach_ne_early", date: "2026-06-11", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-11_rokach_ne_late",  date: "2026-06-11", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 12 Fri
+  { id: "2026-06-12_hadari_early",    date: "2026-06-12", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-12_rokach_sw_early", date: "2026-06-12", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-12_rokach_sw_late",  date: "2026-06-12", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-12_rokach_ne_early", date: "2026-06-12", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-12_rokach_ne_late",  date: "2026-06-12", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 13 Sat
+  { id: "2026-06-13_hadari_early",    date: "2026-06-13", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-13_rokach_sw_early", date: "2026-06-13", day: "שבת", field: "rokach_sw", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-13_rokach_sw_late",  date: "2026-06-13", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-13_rokach_ne_early", date: "2026-06-13", day: "שבת", field: "rokach_ne", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-13_rokach_ne_late",  date: "2026-06-13", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  // June 15 Mon
+  { id: "2026-06-15_rokach_sw_late",  date: "2026-06-15", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-15_rokach_ne_late",  date: "2026-06-15", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 16 Tue
+  { id: "2026-06-16_rokach_sw_late",  date: "2026-06-16", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-16_rokach_ne_early", date: "2026-06-16", day: "שלישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  // June 17 Wed
+  { id: "2026-06-17_rokach_sw_late",  date: "2026-06-17", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-17_rokach_ne_late",  date: "2026-06-17", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 18 Thu
+  { id: "2026-06-18_rokach_sw_early", date: "2026-06-18", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-18_rokach_sw_late",  date: "2026-06-18", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-18_rokach_ne_early", date: "2026-06-18", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-18_rokach_ne_late",  date: "2026-06-18", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 19 Fri
+  { id: "2026-06-19_hadari_early",    date: "2026-06-19", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  // June 20 Sat
+  { id: "2026-06-20_hadari_early",    date: "2026-06-20", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-20_rokach_sw_early", date: "2026-06-20", day: "שבת", field: "rokach_sw", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-20_rokach_sw_late",  date: "2026-06-20", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-20_rokach_ne_early", date: "2026-06-20", day: "שבת", field: "rokach_ne", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-20_rokach_ne_late",  date: "2026-06-20", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  // June 21 Sun
+  { id: "2026-06-21_rokach_ne_late",  date: "2026-06-21", day: "ראשון", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 22 Mon
+  { id: "2026-06-22_rokach_sw_late",  date: "2026-06-22", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-22_rokach_ne_late",  date: "2026-06-22", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 23 Tue
+  { id: "2026-06-23_rokach_sw_late",  date: "2026-06-23", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-23_rokach_ne_late",  date: "2026-06-23", day: "שלישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 24 Wed
+  { id: "2026-06-24_rokach_sw_late",  date: "2026-06-24", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-24_rokach_ne_late",  date: "2026-06-24", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 25 Thu
+  { id: "2026-06-25_rokach_sw_early", date: "2026-06-25", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-25_rokach_sw_late",  date: "2026-06-25", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-25_rokach_ne_early", date: "2026-06-25", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-25_rokach_ne_late",  date: "2026-06-25", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 26 Fri
+  { id: "2026-06-26_hadari_early",    date: "2026-06-26", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-26_rokach_sw_early", date: "2026-06-26", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-26_rokach_sw_late",  date: "2026-06-26", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-26_rokach_ne_early", date: "2026-06-26", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-26_rokach_ne_late",  date: "2026-06-26", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 27 Sat
+  { id: "2026-06-27_hadari_early",    date: "2026-06-27", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-27_rokach_sw_early", date: "2026-06-27", day: "שבת", field: "rokach_sw", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-27_rokach_sw_late",  date: "2026-06-27", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-27_rokach_ne_early", date: "2026-06-27", day: "שבת", field: "rokach_ne", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-27_rokach_ne_late",  date: "2026-06-27", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  // June 28 Sun
+  { id: "2026-06-28_rokach_ne_late",  date: "2026-06-28", day: "ראשון", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 29 Mon
+  { id: "2026-06-29_rokach_sw_late",  date: "2026-06-29", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-29_rokach_ne_late",  date: "2026-06-29", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  // June 30 Tue
+  { id: "2026-06-30_rokach_sw_late",  date: "2026-06-30", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-30_rokach_ne_late",  date: "2026-06-30", day: "שלישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+];
+
+// State: { [slotId]: { [userId]: name } }
+let state = {};
+
+// ─── Storage layer (Firebase or localStorage fallback) ────────────────
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem("kr_state") || "{}"); }
+  catch { return {}; }
+}
+function saveLocal() {
+  localStorage.setItem("kr_state", JSON.stringify(state));
+}
+
+function subscribe() {
+  if (db) {
+    dbOnValue(dbRef(db, "attendees"), (snap) => {
+      state = snap.val() || {};
+      render();
+    });
+  } else {
+    state = loadLocal();
+    render();
+  }
+}
+
+async function joinSlot(slotId) {
+  if (!userName) { openNameModal(slotId); return; }
+  if (db) {
+    const updates = {};
+    updates[`attendees/${slotId}/${userId}`] = userName;
+    await dbUpdate(dbRef(db), updates);
+  } else {
+    state[slotId] = state[slotId] || {};
+    state[slotId][userId] = userName;
+    saveLocal();
+    render();
+  }
+}
+
+async function leaveSlot(slotId) {
+  if (db) {
+    const { remove } = await import("https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js");
+    await remove(dbRef(db, `attendees/${slotId}/${userId}`));
+  } else {
+    if (state[slotId]) {
+      delete state[slotId][userId];
+      if (Object.keys(state[slotId]).length === 0) delete state[slotId];
+      saveLocal();
+      render();
+    }
+  }
+}
+
+function toggleSlot(slotId) {
+  const isJoined = state[slotId] && state[slotId][userId];
+  if (isJoined) leaveSlot(slotId);
+  else joinSlot(slotId);
+}
+
+// ─── Rendering ────────────────────────────────────────────────────────
+function render() {
+  document.getElementById("my-name").textContent = userName || "אורח (לחץ + לרישום)";
+  const container = document.getElementById("slots-container");
+  // Group slots by date
+  const byDate = {};
+  slots.forEach(s => {
+    if (!byDate[s.date]) byDate[s.date] = [];
+    byDate[s.date].push(s);
+  });
+
+  const html = Object.keys(byDate).sort().map(date => {
+    const dateSlots = byDate[date];
+    const day = dateSlots[0].day;
+    const isWeekend = day === "שישי" || day === "שבת";
+    const dateNum = parseInt(date.split("-")[2]);
+    const monthNum = parseInt(date.split("-")[1]);
+
+    const slotsHtml = dateSlots.map(s => {
+      const attendees = state[s.id] || {};
+      const names = Object.entries(attendees);
+      const count = names.length;
+      const joined = !!attendees[userId];
+
+      const namesHtml = names.map(([uid, name]) => {
+        const me = uid === userId;
+        return `<span class="attendee${me ? ' me' : ''}">${escapeHtml(name)}</span>`;
+      }).join("");
+
+      return `
+        <div class="slot${isWeekend ? ' weekend' : ''}">
+          <div class="slot-row">
+            <div class="slot-info">
+              <div class="slot-field">
+                ${fieldNames[s.field]}
+                <span class="slot-pill ${s.type === 'early' ? 'green' : 'blue'}">${s.time}</span>
+              </div>
+              <div class="slot-count">
+                ${count === 0 ? 'אין רשומים עדיין' : `<strong>${count}</strong> ${count === 1 ? 'רשום' : 'רשומים'}`}
+              </div>
+            </div>
+            <button class="add-btn${joined ? ' joined' : ''}" data-slot-id="${s.id}" aria-label="${joined ? 'הסר את עצמך' : 'הוסף את עצמך'}">${joined ? '✓' : '+'}</button>
+          </div>
+          ${namesHtml ? `<div class="attendees">${namesHtml}</div>` : ''}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="date-group">
+        <div class="date-header">
+          <span class="date-num">${dateNum}/${monthNum}</span>
+          <span class="date-day${isWeekend ? ' weekend' : ''}">${day}</span>
+        </div>
+        ${slotsHtml}
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = html;
+
+  // Wire up buttons
+  container.querySelectorAll(".add-btn").forEach(btn => {
+    btn.addEventListener("click", () => toggleSlot(btn.dataset.slotId));
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ─── Name modal ───────────────────────────────────────────────────────
+const modal = document.getElementById("name-modal");
+const nameInput = document.getElementById("name-input");
+let pendingSlotId = null;
+
+function openNameModal(slotIdToJoinAfter) {
+  pendingSlotId = slotIdToJoinAfter || null;
+  nameInput.value = userName || "";
+  modal.classList.add("open");
+  setTimeout(() => nameInput.focus(), 50);
+}
+function closeNameModal() {
+  modal.classList.remove("open");
+  pendingSlotId = null;
+}
+function saveName() {
+  const v = nameInput.value.trim();
+  if (!v) return;
+  userName = v;
+  localStorage.setItem("kr_userName", userName);
+  // Update name in any slots the user is already in
+  if (db) {
+    const updates = {};
+    Object.keys(state).forEach(slotId => {
+      if (state[slotId] && state[slotId][userId]) {
+        updates[`attendees/${slotId}/${userId}`] = userName;
+      }
+    });
+    if (Object.keys(updates).length) dbUpdate(dbRef(db), updates);
+  } else {
+    Object.keys(state).forEach(slotId => {
+      if (state[slotId] && state[slotId][userId]) {
+        state[slotId][userId] = userName;
+      }
+    });
+    saveLocal();
+  }
+  const toJoin = pendingSlotId;
+  closeNameModal();
+  if (toJoin) joinSlot(toJoin);
+  render();
+}
+
+document.getElementById("name-save").addEventListener("click", saveName);
+document.getElementById("name-cancel").addEventListener("click", closeNameModal);
+nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") saveName(); if (e.key === "Escape") closeNameModal(); });
+document.getElementById("change-name").addEventListener("click", () => openNameModal(null));
+
+function showStatus(msg) {
+  const el = document.getElementById("status-banner");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────
+subscribe();
+render();
+
+if (!userName) {
+  // Show a gentle nudge but don't force the modal — they can click +
+}
+</script>
+
+</body>
+</html>
