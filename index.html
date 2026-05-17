@@ -393,116 +393,85 @@ let userName = localStorage.getItem("kr_userName") || "";
 // ─── Slot data ────────────────────────────────────────────────────────
 const fieldNames = {
   hadari: "קט-רגל הדר יוסף",
-  rokach_sw: "רוקח דרום-מערבי",
-  rokach_ne: "רוקח צפון-מזרחי",
+  rokach: "רוקח-שטרית",
 };
 
 // Format: [date (YYYY-MM-DD), day_he, weekday_num, field_key, time_str, slot_type]
 // slot_type: 'early' (green) or 'late' (blue)
 const slots = [
   // June 1 Mon
-  { id: "2026-06-01_rokach_ne_late",  date: "2026-06-01", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-01_rokach_late",  date: "2026-06-01", day: "שני", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 3 Wed
-  { id: "2026-06-03_rokach_sw_late",  date: "2026-06-03", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-03_rokach_ne_late",  date: "2026-06-03", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-03_rokach_late",  date: "2026-06-03", day: "רביעי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 4 Thu
-  { id: "2026-06-04_rokach_sw_early", date: "2026-06-04", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-04_rokach_sw_late",  date: "2026-06-04", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-04_rokach_ne_late",  date: "2026-06-04", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-04_rokach_early", date: "2026-06-04", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-04_rokach_late",  date: "2026-06-04", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 5 Fri
-  { id: "2026-06-05_hadari_early",    date: "2026-06-05", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-05_rokach_sw_early", date: "2026-06-05", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-05_rokach_sw_late",  date: "2026-06-05", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-05_rokach_ne_early", date: "2026-06-05", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-05_rokach_ne_late",  date: "2026-06-05", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-05_hadari_early", date: "2026-06-05", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-05_rokach_early", date: "2026-06-05", day: "שישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-05_rokach_late",  date: "2026-06-05", day: "שישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 6 Sat
-  { id: "2026-06-06_hadari_early",    date: "2026-06-06", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-06_rokach_sw_early", date: "2026-06-06", day: "שבת", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-06_rokach_sw_late",  date: "2026-06-06", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
-  { id: "2026-06-06_rokach_ne_early", date: "2026-06-06", day: "שבת", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-06_rokach_ne_late",  date: "2026-06-06", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-06_hadari_early", date: "2026-06-06", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-06_rokach_early", date: "2026-06-06", day: "שבת", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-06_rokach_late",  date: "2026-06-06", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late" },
   // June 8 Mon
-  { id: "2026-06-08_rokach_ne_late",  date: "2026-06-08", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-08_rokach_late",  date: "2026-06-08", day: "שני", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 9 Tue
-  { id: "2026-06-09_rokach_sw_late",  date: "2026-06-09", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-09_rokach_late",  date: "2026-06-09", day: "שלישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 10 Wed
-  { id: "2026-06-10_rokach_sw_late",  date: "2026-06-10", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-10_rokach_ne_late",  date: "2026-06-10", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-10_rokach_late",  date: "2026-06-10", day: "רביעי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 11 Thu
-  { id: "2026-06-11_rokach_sw_early", date: "2026-06-11", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-11_rokach_sw_late",  date: "2026-06-11", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-11_rokach_ne_early", date: "2026-06-11", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-11_rokach_ne_late",  date: "2026-06-11", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-11_rokach_early", date: "2026-06-11", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-11_rokach_late",  date: "2026-06-11", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 12 Fri
-  { id: "2026-06-12_hadari_early",    date: "2026-06-12", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-12_rokach_sw_early", date: "2026-06-12", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-12_rokach_sw_late",  date: "2026-06-12", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-12_rokach_ne_early", date: "2026-06-12", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-12_rokach_ne_late",  date: "2026-06-12", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-12_hadari_early", date: "2026-06-12", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-12_rokach_early", date: "2026-06-12", day: "שישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-12_rokach_late",  date: "2026-06-12", day: "שישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 13 Sat
-  { id: "2026-06-13_hadari_early",    date: "2026-06-13", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-13_rokach_sw_early", date: "2026-06-13", day: "שבת", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-13_rokach_sw_late",  date: "2026-06-13", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
-  { id: "2026-06-13_rokach_ne_early", date: "2026-06-13", day: "שבת", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-13_rokach_ne_late",  date: "2026-06-13", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-13_hadari_early", date: "2026-06-13", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-13_rokach_early", date: "2026-06-13", day: "שבת", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-13_rokach_late",  date: "2026-06-13", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late" },
   // June 15 Mon
-  { id: "2026-06-15_rokach_sw_late",  date: "2026-06-15", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-15_rokach_ne_late",  date: "2026-06-15", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-15_rokach_late",  date: "2026-06-15", day: "שני", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 16 Tue
-  { id: "2026-06-16_rokach_sw_late",  date: "2026-06-16", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-16_rokach_ne_early", date: "2026-06-16", day: "שלישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-16_rokach_early", date: "2026-06-16", day: "שלישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-16_rokach_late",  date: "2026-06-16", day: "שלישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 17 Wed
-  { id: "2026-06-17_rokach_sw_late",  date: "2026-06-17", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-17_rokach_ne_late",  date: "2026-06-17", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-17_rokach_late",  date: "2026-06-17", day: "רביעי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 18 Thu
-  { id: "2026-06-18_rokach_sw_early", date: "2026-06-18", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-18_rokach_sw_late",  date: "2026-06-18", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-18_rokach_ne_early", date: "2026-06-18", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-18_rokach_ne_late",  date: "2026-06-18", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-18_rokach_early", date: "2026-06-18", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-18_rokach_late",  date: "2026-06-18", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 19 Fri
-  { id: "2026-06-19_hadari_early",    date: "2026-06-19", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-19_hadari_early", date: "2026-06-19", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
   // June 20 Sat
-  { id: "2026-06-20_hadari_early",    date: "2026-06-20", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-20_rokach_sw_early", date: "2026-06-20", day: "שבת", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-20_rokach_sw_late",  date: "2026-06-20", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
-  { id: "2026-06-20_rokach_ne_early", date: "2026-06-20", day: "שבת", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-20_rokach_ne_late",  date: "2026-06-20", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-20_hadari_early", date: "2026-06-20", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-20_rokach_early", date: "2026-06-20", day: "שבת", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-20_rokach_late",  date: "2026-06-20", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late" },
   // June 21 Sun
-  { id: "2026-06-21_rokach_ne_late",  date: "2026-06-21", day: "ראשון", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-21_rokach_late",  date: "2026-06-21", day: "ראשון", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 22 Mon
-  { id: "2026-06-22_rokach_sw_late",  date: "2026-06-22", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-22_rokach_ne_late",  date: "2026-06-22", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-22_rokach_late",  date: "2026-06-22", day: "שני", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 23 Tue
-  { id: "2026-06-23_rokach_sw_late",  date: "2026-06-23", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-23_rokach_ne_late",  date: "2026-06-23", day: "שלישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-23_rokach_late",  date: "2026-06-23", day: "שלישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 24 Wed
-  { id: "2026-06-24_rokach_sw_late",  date: "2026-06-24", day: "רביעי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-24_rokach_ne_late",  date: "2026-06-24", day: "רביעי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-24_rokach_late",  date: "2026-06-24", day: "רביעי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 25 Thu
-  { id: "2026-06-25_rokach_sw_early", date: "2026-06-25", day: "חמישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-25_rokach_sw_late",  date: "2026-06-25", day: "חמישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-25_rokach_ne_early", date: "2026-06-25", day: "חמישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-25_rokach_ne_late",  date: "2026-06-25", day: "חמישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-25_rokach_early", date: "2026-06-25", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-25_rokach_late",  date: "2026-06-25", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 26 Fri
-  { id: "2026-06-26_hadari_early",    date: "2026-06-26", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-26_rokach_sw_early", date: "2026-06-26", day: "שישי", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-26_rokach_sw_late",  date: "2026-06-26", day: "שישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-26_rokach_ne_early", date: "2026-06-26", day: "שישי", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-26_rokach_ne_late",  date: "2026-06-26", day: "שישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-26_hadari_early", date: "2026-06-26", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-26_rokach_early", date: "2026-06-26", day: "שישי", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-26_rokach_late",  date: "2026-06-26", day: "שישי", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 27 Sat
-  { id: "2026-06-27_hadari_early",    date: "2026-06-27", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
-  { id: "2026-06-27_rokach_sw_early", date: "2026-06-27", day: "שבת", field: "rokach_sw", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-27_rokach_sw_late",  date: "2026-06-27", day: "שבת", field: "rokach_sw", time: "21:30–23:30", type: "late" },
-  { id: "2026-06-27_rokach_ne_early", date: "2026-06-27", day: "שבת", field: "rokach_ne", time: "20:00–21:30", type: "early" },
-  { id: "2026-06-27_rokach_ne_late",  date: "2026-06-27", day: "שבת", field: "rokach_ne", time: "21:30–23:30", type: "late" },
+  { id: "2026-06-27_hadari_early", date: "2026-06-27", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early" },
+  { id: "2026-06-27_rokach_early", date: "2026-06-27", day: "שבת", field: "rokach", time: "20:00–21:30", type: "early" },
+  { id: "2026-06-27_rokach_late",  date: "2026-06-27", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late" },
   // June 28 Sun
-  { id: "2026-06-28_rokach_ne_late",  date: "2026-06-28", day: "ראשון", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-28_rokach_late",  date: "2026-06-28", day: "ראשון", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 29 Mon
-  { id: "2026-06-29_rokach_sw_late",  date: "2026-06-29", day: "שני", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-29_rokach_ne_late",  date: "2026-06-29", day: "שני", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-29_rokach_late",  date: "2026-06-29", day: "שני", field: "rokach", time: "21:30–23:00", type: "late" },
   // June 30 Tue
-  { id: "2026-06-30_rokach_sw_late",  date: "2026-06-30", day: "שלישי", field: "rokach_sw", time: "21:30–23:00", type: "late" },
-  { id: "2026-06-30_rokach_ne_late",  date: "2026-06-30", day: "שלישי", field: "rokach_ne", time: "21:30–23:00", type: "late" },
+  { id: "2026-06-30_rokach_late",  date: "2026-06-30", day: "שלישי", field: "rokach", time: "21:30–23:00", type: "late" },
 ];
 
 // State: { [slotId]: { [userId]: name } }
