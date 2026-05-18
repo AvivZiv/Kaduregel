@@ -434,10 +434,36 @@ const fieldNames = {
 // Format: [date (YYYY-MM-DD), day_he, weekday_num, field_key, time_str, slot_type]
 // slot_type: 'early' (green) or 'late' (blue)
 const periods = [
+  { id: "2026-05b", name: "21–31 במאי", start: "2026-05-21", end: "2026-05-31" },
   { id: "2026-06", name: "יוני 2026", start: "2026-06-01", end: "2026-06-30" },
 ];
 
 const slots = [
+  // May 21 Thu
+  { id: "2026-05-21_rokach_early", date: "2026-05-21", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-21_rokach_late",  date: "2026-05-21", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-05b" },
+  // May 22 Fri
+  { id: "2026-05-22_hadari_early", date: "2026-05-22", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-22_rokach_early", date: "2026-05-22", day: "שישי", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-22_rokach_late",  date: "2026-05-22", day: "שישי", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-05b" },
+  // May 23 Sat
+  { id: "2026-05-23_hadari_early", date: "2026-05-23", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-23_rokach_late",  date: "2026-05-23", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late", period: "2026-05b" },
+  // May 25 Mon
+  { id: "2026-05-25_rokach_early", date: "2026-05-25", day: "שני", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  // May 27 Wed
+  { id: "2026-05-27_rokach_late",  date: "2026-05-27", day: "רביעי", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-05b" },
+  // May 28 Thu
+  { id: "2026-05-28_rokach_early", date: "2026-05-28", day: "חמישי", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-28_rokach_late",  date: "2026-05-28", day: "חמישי", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-05b" },
+  // May 29 Fri
+  { id: "2026-05-29_hadari_early", date: "2026-05-29", day: "שישי", field: "hadari", time: "19:30–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-29_rokach_early", date: "2026-05-29", day: "שישי", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-29_rokach_late",  date: "2026-05-29", day: "שישי", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-05b" },
+  // May 30 Sat
+  { id: "2026-05-30_hadari_early", date: "2026-05-30", day: "שבת", field: "hadari", time: "19:30–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-30_rokach_early", date: "2026-05-30", day: "שבת", field: "rokach", time: "20:00–21:30", type: "early", period: "2026-05b" },
+  { id: "2026-05-30_rokach_late",  date: "2026-05-30", day: "שבת", field: "rokach", time: "21:30–23:30", type: "late", period: "2026-05b" },
   // June 1 Mon
   { id: "2026-06-01_rokach_late",  date: "2026-06-01", day: "שני", field: "rokach", time: "21:30–23:00", type: "late", period: "2026-06" },
   // June 3 Wed
